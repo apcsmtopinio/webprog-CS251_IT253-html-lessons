@@ -1,112 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="css/rwd.css?version=0.1">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StephWHOniejen</title>
-    <hr>
+    <meta name="description" content="Personal profile of Stephaniejen Mondragon Topinio, BSIT student at Asia Pacific College.">
+    <title>Who is Stephaniejen?</title>
+    <link rel="stylesheet" href="css/mystyle.css?version=1.0">
 </head>
 
-<body>
+<body id="home">
 
-<div class="grid-container">
-
-<div class="header"><h1>Tepanie</h1></div>
-
-<div class="menu">
-  <ul>
-    <li>The Flight</li>
-    <li>The City</li>
-    <li>The Island</li>
-    <li>The Food</li>
-  </ul>
-</div>
-
-<div class="content">
-  <h1>The City</h1>
-  <p>Chania is the capital of the Chania region on the island of Crete.</p>
-  <p>The city can be divided in two parts, the old town and the modern city. The old town is situated next to the old harbour and is the matrix around which the whole urban area was developed.</p>
-  <p>Chania lies along the north west coast of the island Crete.</p>
-</div>  
-
-<div class="facts">
-  <h2>Facts:</h2>
-  <ul>
-    <li>Chania is a city on the island of Crete</li>
-    <li>Crete is a Greek island in the Mediterranean Sea</li>
-  </ul>
-</div>
-
-<div class="footer"><p>Resize the browser window to see the responsive effect.</p></div>
-  
-</div>
-
-
-    <header id="home">
+    <header class="hero">
         <h1>Who is Stephaniejen?</h1>
     </header>
-    <hr>
 
-    <nav>
-        <a href="#about">About Me</a>
-        <a href="#education">Education</a>
-        <a href="#experience">IT Experience</a>
-        <a href="#hobbies">Hobbies</a>
-        <a href="#goals">Goals</a>
-        <a href="#gallery">Gallery</a>
+    <nav class="nav" aria-label="Page sections">
+        <ul>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">IT Experience</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
     </nav>
 
-    <div>
-        <hr>
-        <div id="about">
+    <main class="layout">
+
+        <section class="card" id="about">
+            <img class="profile-pic zoomable" src="profile.jpg" alt="Photo of Stephaniejen">
             <h2>About Me</h2>
             <p>Hello! My name is <strong>Stephaniejen Mondragon Topinio</strong>.</p>
             <p>I also go by my nickname, <strong>Tep</strong>.</p>
             <p>I’m someone who enjoys learning new things, exploring my creativity, and developing new skills.</p>
-        </div>
-        <hr>
+        </section>
 
-        <div id="education">
-            <h2>Education</h2>
+        <section class="card" id="education">
+            <h2>Education / Achievements</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Level</th>
+                            <th scope="col">Strand/Program</th>
+                            <th scope="col">School</th>
+                            <th scope="col">Accomplishment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Junior and Senior High School</td>
+                            <td>Science, Technology, Engineering, and Mathematics</td>
+                            <td>Taguig Science High School</td>
+                            <td>With honors, Trainee - Mathematics Trainers' Guild (MTG), Section's 2nd Best Research Proposal</td>
+                        </tr>
+                        <tr>
+                            <td>College</td>
+                            <td>Bachelor of Science in Information Technology</td>
+                            <td>Technological University of the Philippines</td>
+                            <td>Manila Technician Institute Member, 3rd Sem Dean's Lister</td>
+                        </tr>
+                        <tr>
+                            <td>College</td>
+                            <td>Bachelor of Science in Information Technology</td>
+                            <td>Asia Pacific College</td>
+                            <td>None yet, just transferred :></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-            <table border="1">
-                <tr>
-                    <th>Level</th>
-                    <th>Strand/Program</th>
-                    <th>School</th>
-                    <th>Accomplishment</th>
-                </tr>
-
-                <tr>
-                    <td>Junior and Senior High School</td>
-                    <td>Science, Technology, Engineering, and Mathematics</td>
-                    <td>Taguig Science High School</td>
-                    <td>With honors, Trainee - Mathematics Trainers' Guild (MTG), Section's 2nd Best Research Proposal</td>
-                </tr>
-
-                <tr>
-                    <td>College</td>
-                    <td>Bachelor of Science in Information Technology</td>
-                    <td>Technological University of the Philippines</td>
-                    <td>Manila Technician Institute Member, 3rd Sem Dean's Lister</td>
-                </tr>
-
-                <tr>
-                    <td>College</td>
-                    <td>Bachelor of Science in Information Technology</td>
-                    <td>Asia Pacific College</td>
-                    <td>None yet, Just Transferred :></td>
-                </tr>
-            </table>
-        </div>
-        <hr>
-
-        <div id="experience">
+        <section class="card" id="experience">
             <h2>IT Experience</h2>
-
-            <p>Through school activities and projects,
-            I have gained basic knowledge of programming.</p>
-
+            <p>Through school activities and projects, I have gained basic knowledge of programming.</p>
             <ul>
                 <li>Creating websites using HTML and CSS</li>
                 <li>Programming using C++</li>
@@ -114,12 +81,10 @@
                 <li>Basic networking</li>
                 <li>Basic computer troubleshooting</li>
             </ul>
-        </div>
-        <hr>
+        </section>
 
-        <div id="hobbies">
+        <section class="card" id="hobbies">
             <h2>Hobbies &amp; Interests</h2>
-
             <ul>
                 <li>Learning coding</li>
                 <li>Painting and creative activities</li>
@@ -128,64 +93,85 @@
                 <li>Learning morse code and flag signaling</li>
                 <li>Spending time with family and friends</li>
             </ul>
-        </div>
-        <hr>
+        </section>
 
-        <div id="goals">
+        <section class="card" id="goals">
             <h2>Goals in Life / Dream</h2>
+            <p>For my short term goal, as a transferee I want to be able to adapt to my new environment and meet new people that will help each other to grow.</p>
+            <p>As for my long term goal in life, I want to achieve my dreams and become successful in my own ways. I want to finish my studies, find a stable job, and become financially independent.</p>
+            <p>I know that achieving my goals will take time, patience, and hard work, so I want to keep learning and improving myself.</p>
+            <p>I know my dream is nothing much like a bigger dream, but I really want to have a peaceful life and live life for myself. I want to reach a point where I can make decisions, enjoy the things I love, and live constantly without worrying about the future. I want to be comfortable and at peace with myself.</p>
+        </section>
 
-            <p>
-                For my short term goal, as a transferee I want to be able
-                to adapt to my new environment and meet new people that
-                will help each other to grow.
+        <section class="card" id="gallery">
+            <h2>Gallery</h2>
 
-                As for my long term goal in life, I want to achieve my
-                dreams and become successful in my own ways. I want to
-                finish my studies, find a stable job, and become
-                financially independent.
+            <input class="tab-input" type="radio" name="gallery-tab" id="tab-pics" checked>
+            <input class="tab-input" type="radio" name="gallery-tab" id="tab-projects">
 
-                I know that achieving my goals will take time, patience,
-                and hard work, so I want to keep learning and improving
-                myself.
-            </p>
+            <div class="tabs">
+                <label for="tab-pics">My Pictures</label>
+                <label for="tab-projects">My Projects</label>
+            </div>
 
-            <p>
-                I know my dream is nothing much like a bigger dream,
-                but I really want to have a peaceful life and live life
-                for myself. I want to reach a point where I can make
-                decisions, enjoy the things I love, and live constantly
-                without worrying about the future.
+            <div class="tab-panel" id="panel-pics">
+                <p>Snaps through my lenses.</p>
+                <div class="gallery-grid">
+                <figure>
+                    <img class="zoomable" src="photo_6255882774917091874_y.jpg" alt="Me" loading="lazy">
+                    <figcaption>Me</figcaption>
+                </figure>
+                <figure>
+                    <img class="zoomable" src="us.jpg" alt="My significant other and me" loading="lazy">
+                    <figcaption>Us</figcaption>
+                </figure>
+                <figure>
+                    <img class="zoomable" src="37ca6036-e85e-46a6-a1cf-2e4c86526566.jpg" alt="ROTC" loading="lazy">
+                    <figcaption>ROTC</figcaption>
+                </figure>
+                <figure>
+                    <img class="zoomable" src="636c1315-5ac6-4dc6-9376-cb2133fab94d.jpg" alt="Friends" loading="lazy">
+                    <figcaption>Friends</figcaption>
+                </figure>
+            </div>
+            </div>
 
-                I want to be comfortable and at peace with myself.
-            </p>
-        </div>
-        <hr>
+            <div class="tab-panel" id="panel-projects">
+                <p>Things I built in WEBPROG.</p>
+                <div class="gallery-grid">
+                    <figure>
+                        <img class="zoomable" src="project-profile.jpg" alt="Screenshot of my personal profile website" loading="lazy">
+                        <figcaption><a href="https://apcsmtopinio.github.io/webprog-CS251_IT253-html-lessons/introduction/" target="_blank" rel="noopener">Personal Profile Website</a></figcaption>
+                    </figure>
+                    <figure>
+                        <img class="zoomable" src="project-bootstrap.jpg" alt="Screenshot of my Bootstrap 5 template" loading="lazy">
+                        <figcaption><a href="https://apcsmtopinio.github.io/webprog-CS251-IT253-bootstrap-template/home/" target="_blank" rel="noopener">Bootstrap 5 Template</a></figcaption>
+                    </figure>
+                    <figure>
+                        <img class="zoomable" src="project-poem.jpg" alt="Screenshot of my My-Poem GitHub repository" loading="lazy">
+                        <figcaption><a href="https://github.com/apcsmtopinio/My-Poem" target="_blank" rel="noopener">My-Poem (Git &amp; GitHub)</a></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
 
-        <div id="gallery">
-            <h2>Picture Gallery</h2>
-
-            <p>Snaps through my lenses.</p>
-
-            <img src="photo_6255882774917091874_y.jpg" alt="Me" height="220">
-            <img src="us.jpg" alt="My Significant Other" height="220">
-            <img src="37ca6036-e85e-46a6-a1cf-2e4c86526566.jpg" alt="ROTC" height="220">
-            <img src="636c1315-5ac6-4dc6-9376-cb2133fab94d.jpg" alt="Friends" height="220">
-        </div>
-        <hr>
-
-        <div>
+        <section class="card" id="links">
             <h2>Website that helped me</h2>
+            <p><a href="https://www.w3schools.com" target="_blank" rel="noopener">W3Schools</a></p>
+        </section>
 
-            <a href="https://www.w3schools.com" target="_blank">
-                W3Schools
-            </a>
+    </main>
 
-            <p>
-                <a href="#home">Back to Top</a>
-            </p>
-        </div>
+    <footer class="footer">
+        <p><a href="#home">Back to top</a></p>
+        <p>&copy; 2026 Stephaniejen M. Topinio &middot; WEBPROG CS251/IT253</p>
+    </footer>
 
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <img src="" alt="">
     </div>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
