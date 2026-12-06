@@ -195,6 +195,7 @@ a:hover { color: var(--purple-dark); }
   margin: 0 auto 1rem;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 80%;
   border: 4px solid var(--white);
   box-shadow: 0 0 0 5px var(--yellow), 0 6px 16px rgba(0, 0, 0, 0.3);
 }
