@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StephWHOniejen</title>
-    <link rel="stylesheet" href="css/mystyle.css?version=1.3">
+    <link rel="stylesheet" href="css/mystyle.css?version=1.4">
 </head>
 
 <body id="home">
@@ -23,6 +23,7 @@
                     <a href="#hobbies">hobbies</a>
                     <a href="#goals">goals</a>
                     <a href="#gallery">gallery</a>
+                    <a href="#guestbook">guestbook</a>
                     <a href="#links">websites</a>
                 </nav>
 
@@ -117,63 +118,20 @@
 
         <section class="card" id="gallery">
             <h2>Gallery</h2>
+            <div id="gallery-app"></div>
+            <noscript><p>Please enable JavaScript to view the gallery.</p></noscript>
+        </section>
 
-            <input class="tab-input" type="radio" name="gallery-tab" id="tab-pics" checked>
-            <input class="tab-input" type="radio" name="gallery-tab" id="tab-projects">
-
-            <div class="tabs">
-                <label for="tab-pics">My Pictures</label>
-                <label for="tab-projects">Activities</label>
-            </div>
-
-            <div class="tab-panel" id="panel-pics">
-                <p>Snaps through my lenses.</p>
-                <div class="gallery-grid">
-                    <figure>
-                        <img class="zoomable" src="dogs.jpg" alt="Dogs" loading="lazy">
-                        <figcaption>My 3 doggies</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="zoomable" src="us.jpg" alt="My significant other and me" loading="lazy">
-                        <figcaption>Us</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="zoomable" src="37ca6036-e85e-46a6-a1cf-2e4c86526566.jpg" alt="ROTC" loading="lazy">
-                        <figcaption>ROTC</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="zoomable" src="636c1315-5ac6-4dc6-9376-cb2133fab94d.jpg" alt="Friends" loading="lazy">
-                        <figcaption>Friends</figcaption>
-                    </figure>
-                </div>
-            </div>
-
-            <div class="tab-panel" id="panel-projects">
-                <p>Simple coding activities.</p>
-                <div class="gallery-grid">
-                    <figure>
-                        <img class="zoomable" src="arrange.jpg" alt="Game" loading="lazy">
-                        <figcaption>Simple game</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="zoomable" src="evacuation.jpg" alt="Evacuation" loading="lazy">
-                        <figcaption>Evacuation C++ System</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="zoomable" src="pizzaa.jpg" alt="Pizza" loading="lazy">
-                        <figcaption>Pizza shop</figcaption>
-                    </figure>
-                    <figure>
-                        <img class="zoomable" src="rental.png" alt="Rental" loading="lazy">
-                        <figcaption>Rental Management System with Database</figcaption>
-                    </figure>
-                </div>
-            </div>
+        <section class="card" id="guestbook">
+            <h2>Guestbook &amp; Survey</h2>
+            <div id="guestbook-app"></div>
+            <noscript><p>Please enable JavaScript to sign the guestbook.</p></noscript>
         </section>
 
         <section class="card" id="links">
             <h2>Website that helped me</h2>
             <p><a href="https://www.w3schools.com" target="_blank" rel="noopener">W3Schools</a></p>
+            <p><a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener">Vue.js Guide</a></p>
         </section>
 
     </main>
@@ -192,9 +150,9 @@
         <img src="" alt="">
     </div>
 
-    <script src="js/script.js?version=1.6"></script>
+    <script src="js/script.js?version=1.5"></script>
     <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
     <script src="js/vue.js?version=1.0"></script>
-    
+
 </body>
 </html>
