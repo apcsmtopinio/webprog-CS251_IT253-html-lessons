@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StephWHOniejen</title>
-    <link rel="stylesheet" href="css/mystyle.css?version=1.4">
+    <link rel="stylesheet" href="css/mystyle.css?version=1.5">
 </head>
 
 <body id="home">
 
-    <div class="frame">
+<div class="frame">
 
         <h1 class="site-title">Who is Stephaniejen?</h1>
 
@@ -23,8 +23,8 @@
                     <a href="#hobbies">hobbies</a>
                     <a href="#goals">goals</a>
                     <a href="#gallery">gallery</a>
-                    <a href="#guestbook">guestbook</a>
                     <a href="#links">websites</a>
+                    <a href="guestbook.html">guestbook</a>
                 </nav>
 
                 <div class="toolbar">
@@ -98,7 +98,7 @@
 
         <section class="card" id="hobbies">
             <h2>Hobbies &amp; Interests</h2>
-            <ul>
+            <ul class="chips">
                 <li>Learning coding</li>
                 <li>Painting and creative activities</li>
                 <li>Driving and exploring places</li>
@@ -122,16 +122,17 @@
             <noscript><p>Please enable JavaScript to view the gallery.</p></noscript>
         </section>
 
-        <section class="card" id="guestbook">
-            <h2>Guestbook &amp; Survey</h2>
-            <div id="guestbook-app"></div>
-            <noscript><p>Please enable JavaScript to sign the guestbook.</p></noscript>
-        </section>
-
         <section class="card" id="links">
-            <h2>Website that helped me</h2>
-            <p><a href="https://www.w3schools.com" target="_blank" rel="noopener">W3Schools</a></p>
-            <p><a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener">Vue.js Guide</a></p>
+            <div id="websites-app"></div>
+            <noscript>
+                <p>Websites I used:
+                    <a href="https://www.w3schools.com">W3Schools</a>,
+                    <a href="https://www.khanacademy.org">Khan Academy</a>,
+                    <a href="https://www.pinterest.com">Pinterest</a>,
+                    <a href="https://claude.ai">Claude AI</a>,
+                    <a href="https://vuejs.org">Vue.js</a>
+                </p>
+            </noscript>
         </section>
 
     </main>
@@ -152,7 +153,7 @@
 
     <script src="js/script.js?version=1.5"></script>
     <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
-    <script src="js/vue.js?version=1.0"></script>
+    <script src="js/vue-gallery.js?version=1.0"></script>
 
 </body>
 </html>
