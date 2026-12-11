@@ -1,5 +1,5 @@
 (function () {
-const { createApp, ref, computed, onMounted, onBeforeUnmount } = Vue;
+const { createApp, ref, computed } = Vue;
 
 const GuestbookForm = {
   setup() {
@@ -20,9 +20,17 @@ const GuestbookForm = {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.value)); } catch (e) {  }
     };
 
+    const nextAnonymous = () => {
+      let highest = 0;
+      entries.value.forEach(en => {
+        const match = /^Anonymous (\d+)$/.exec(en.name);
+        if (match) highest = Math.max(highest, Number(match[1]));
+      });
+      return "Anonymous " + (highest + 1);
+    };
+
     const validate = () => {
       const e = {};
-      if (form.value.name.trim().length < 2) e.name = "Please enter your name (at least 2 characters).";
       if (form.value.message.trim().length < 5) e.message = "Message must be at least 5 characters.";
       errors.value = e;
       return Object.keys(e).length === 0;
@@ -31,9 +39,10 @@ const GuestbookForm = {
     const submit = () => {
       justSent.value = false;
       if (!validate()) return;
+      const name = form.value.name.trim() || nextAnonymous();
       entries.value.unshift({
         id: Date.now(),
-        name: form.value.name.trim(),
+        name: name,
         rating: Number(form.value.rating),
         message: form.value.message.trim(),
         date: new Date().toLocaleDateString()
@@ -61,9 +70,8 @@ const GuestbookForm = {
     <div class="guestbook">
       <form novalidate @submit.prevent="submit">
         <div class="field">
-          <label for="gb-name">Your name</label>
+          <label for="gb-name">Your name (optional)</label>
           <input id="gb-name" type="text" v-model="form.name" autocomplete="name">
-          <p class="error" v-if="errors.name">{{ errors.name }}</p>
         </div>
 
         <fieldset class="field">
@@ -87,7 +95,7 @@ const GuestbookForm = {
         All comments ({{ entries.length }})
         <span v-if="average" class="avg">Average rating: {{ average }} / 5</span>
       </h3>
-      <p v-if="!entries.length">No comments yet. Be the first!</p>
+      <p v-if="!entries.length">No comments yet</p>
       <ul class="entries">
         <li v-for="en in entries" :key="en.id">
           <strong>{{ en.name }}</strong>
