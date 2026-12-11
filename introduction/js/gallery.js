@@ -31,6 +31,15 @@ const GalleryTabs = {
         ]
       },
       {
+        id: "books",
+        label: "Books",
+        intro: "Physical books I have.",
+        items: [
+          { src: "books/photo_618516582486053938_y.jpg", alt: "All", caption: "All books" },
+          { src: "books/photo_6118516582486053939_y.jpg", alt: "Fav, caption: "Favs" },
+        ]
+      },
+      {
         id: "projects",
         label: "Activities",
         intro: "Simple coding activities.",
