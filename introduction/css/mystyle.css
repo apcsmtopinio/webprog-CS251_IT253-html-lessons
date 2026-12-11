@@ -31,7 +31,9 @@ body {
 h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6rem; }
 
 a { color: var(--purple); }
+a:visited { color: var(--purple-dark); }
 a:hover { color: var(--purple-dark); }
+a:active { color: var(--yellow); }
 
 :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 
@@ -151,6 +153,7 @@ a:hover { color: var(--purple-dark); }
     "hobbies"
     "goals"
     "gallery"
+    "guestbook"
     "links";
 }
 
@@ -186,6 +189,7 @@ a:hover { color: var(--purple-dark); }
 #hobbies    { grid-area: hobbies; background: #fff8dc; border-left-color: #f2b705; }
 #goals      { grid-area: goals; }
 #gallery    { grid-area: gallery; }
+#guestbook  { grid-area: guestbook; }
 #links      { grid-area: links; }
 
 .profile-pic {
@@ -210,42 +214,23 @@ tbody tr:hover { background: var(--lavender-deep); }
 .card ul { padding-left: 1.2rem; margin: 0.5rem 0 0; }
 .card li { margin-bottom: 0.35rem; }
 
-.tab-input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .tabs {
   display: flex;
   gap: 0.5rem;
   border-bottom: 2px solid var(--lavender-deep);
 }
-.tabs label {
+.tabs button {
   padding: 0.5rem 1.1rem;
+  border: none;
   border-radius: 10px 10px 0 0;
+  background: transparent;
+  font: inherit;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
 }
-.tabs label:hover { background: var(--lavender); }
-
-.tab-panel { display: none; }
-
-#tab-pics:checked ~ #panel-pics,
-#tab-projects:checked ~ #panel-projects { display: block; }
-
-#tab-pics:checked ~ .tabs label[for="tab-pics"],
-#tab-projects:checked ~ .tabs label[for="tab-projects"] {
-  background: var(--purple);
-  color: var(--white);
-}
-
-#tab-pics:focus-visible ~ .tabs label[for="tab-pics"],
-#tab-projects:focus-visible ~ .tabs label[for="tab-projects"] {
-  outline: 3px solid var(--yellow);
-  outline-offset: 2px;
-}
+.tabs button:hover { background: var(--lavender); }
+.tabs button.active { background: var(--purple); color: var(--white); }
 
 .gallery-grid {
   display: grid;
@@ -264,8 +249,8 @@ tbody tr:hover { background: var(--lavender-deep); }
   transition: transform 0.2s ease;
 }
 .gallery-grid img:hover { transform: scale(1.03); }
+.gallery-grid img:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 .gallery-grid figcaption { font-size: 0.9rem; color: var(--muted); text-align: center; margin-top: 0.3rem; }
-
 
 .zoomable { cursor: zoom-in; }
 
@@ -287,6 +272,38 @@ tbody tr:hover { background: var(--lavender-deep); }
   border-radius: 10px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
 }
+
+.guestbook .field { margin-bottom: 1rem; border: none; padding: 0; }
+.guestbook label, .guestbook legend { display: block; font-weight: 600; margin-bottom: 0.3rem; color: var(--purple-dark); }
+.guestbook input[type="text"], .guestbook select, .guestbook textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--lavender-deep);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--white);
+}
+.guestbook .radio { display: inline-block; margin-right: 1rem; font-weight: 400; }
+.guestbook .error { color: #b00020; font-size: 0.9rem; margin: 0.3rem 0 0; }
+.guestbook .success { color: #1b6e2d; font-weight: 600; }
+.btn {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover { background: var(--purple-dark); }
+.gb-title { margin-top: 1.5rem; }
+.gb-title .avg { display: block; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries li { padding: 0.8rem 1rem; margin-bottom: 0.6rem; background: var(--lavender); border-radius: 10px; }
+.entries .meta { display: block; font-size: 0.85rem; color: var(--muted); }
+.entries p { margin: 0.3rem 0; }
+.link-btn { background: none; border: none; color: var(--purple); text-decoration: underline; cursor: pointer; padding: 0; font: inherit; font-size: 0.85rem; }
 
 .to-top {
   position: fixed;
@@ -323,6 +340,7 @@ tbody tr:hover { background: var(--lavender-deep); }
       "experience hobbies"
       "goals      goals"
       "gallery    gallery"
+      "guestbook  guestbook"
       "links      links";
   }
 }
@@ -332,8 +350,10 @@ tbody tr:hover { background: var(--lavender-deep); }
     grid-template-columns: repeat(3, 1fr);
     grid-template-areas:
       "about      education  education"
-      "experience hobbies    goals"
+      "experience hobbies    hobbies"
+      "goals      goals      goals"
       "gallery    gallery    gallery"
+      "guestbook  guestbook  guestbook"
       "links      links      links";
   }
 }
