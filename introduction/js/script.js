@@ -31,21 +31,47 @@ window.addEventListener("scroll", function () {
 });
 
 const navLinks = document.querySelectorAll(".win-tabs a");
-const sections = document.querySelectorAll("main section");
+const sections = document.querySelectorAll("#info-view section");
+const infoView = document.getElementById("info-view");
+const guestView = document.getElementById("guestbook-view");
+const urlText = document.getElementById("url-text");
 
 function highlightNav() {
-    let current = "";
+    const inGuestbook = !guestView.hidden;
+    let current = inGuestbook ? "guestbook" : "";
 
-    sections.forEach(function (section) {
-        if (section.getBoundingClientRect().top <= 140) {
-            current = section.id;
-        }
-    });
+    if (!inGuestbook) {
+        sections.forEach(function (section) {
+            if (section.getBoundingClientRect().top <= 140) {
+                current = section.id;
+            }
+        });
+    }
 
     navLinks.forEach(function (link) {
         link.classList.toggle("active", link.getAttribute("href") === "#" + current);
     });
 }
 
+function route() {
+    const hash = window.location.hash.slice(1);
+    const showGuestbook = hash === "guestbook";
+
+    infoView.hidden = showGuestbook;
+    guestView.hidden = !showGuestbook;
+    document.body.classList.toggle("view-guestbook", showGuestbook);
+    urlText.textContent = showGuestbook ? "tep.com/guestbook" : "tep.com";
+
+    if (showGuestbook) {
+        window.scrollTo(0, 0);
+    } else if (hash) {
+        const target = document.getElementById(hash);
+        if (target) target.scrollIntoView();
+    }
+
+    highlightNav();
+}
+
+window.addEventListener("hashchange", route);
 window.addEventListener("scroll", highlightNav);
-highlightNav();
+route();
