@@ -42,7 +42,7 @@ const GalleryTabs = {
           { src: "college/drink.jpg", alt: "Mirror", caption: "Random mirror pic" },
           { src: "college/experience.jpg", alt: "Moa", caption: "Went to Moa after class" },
           { src: "college/gals.jpg", alt: "Gals", caption: "Girls sa fg" },
-          { src: "college/miming.jpg", alt: "Swimming", caption: "Pansol swimming" }
+          { src: "college/miming.jpg", alt: "Swimming", caption: "Pansol swimming" },
           { src: "college/quadro.jpg", alt: "4", caption: "My main friends" }
         ]
       },
