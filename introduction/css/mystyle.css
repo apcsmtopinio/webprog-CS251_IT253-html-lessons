@@ -457,17 +457,12 @@ tbody tr:hover { background: var(--lavender-deep); }
   .slide-enter-active, .slide-leave-active, .flash-front { transition: none; }
 }
 
-#gallery { background: var(--yellow); color: var(--ink); }
-#gallery h2::after { background: var(--purple); }
+#gallery { background: #fff8dc; color: var(--ink); border-left-color: #f2b705; }
 #gallery .tabs { border-bottom-color: #f2b705; }
 #gallery .tabs button { color: var(--purple-dark); }
-#gallery .tabs button:hover { background: rgba(255, 255, 255, 0.55); }
+#gallery .tabs button:hover { background: var(--yellow); }
 #gallery .tabs button.active { background: var(--purple); color: var(--white); }
 #gallery .gallery-grid figcaption { color: var(--purple-dark); font-weight: 700; }
-
-#goals { background: var(--purple); color: var(--white); border-left-color: var(--white); }
-#goals h2 { color: var(--white); }
-#goals h2::after { background: var(--white); }
 
 [hidden] { display: none !important; }
 .view-guestbook .to-top { display: none; }
