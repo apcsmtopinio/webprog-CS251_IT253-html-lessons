@@ -66,10 +66,12 @@ const GalleryTabs = {
         <p>{{ current.intro }}</p>
         <photo-grid :items="current.items" @select="selected = $event"></photo-grid>
       </div>
-      <div class="lightbox" :class="{ open: selected }"
-           :aria-hidden="selected ? 'false' : 'true'" @click="close">
-        <img v-if="selected" :src="selected.src" :alt="selected.alt">
-      </div>
+      <teleport to="body">
+        <div class="lightbox" :class="{ open: selected }"
+             :aria-hidden="selected ? 'false' : 'true'" @click="close">
+          <img v-if="selected" :src="selected.src" :alt="selected.alt">
+        </div>
+      </teleport>
     </div>`
 };
 
