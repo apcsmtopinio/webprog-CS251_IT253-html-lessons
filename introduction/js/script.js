@@ -1,5 +1,6 @@
 const lightbox = document.getElementById("lightbox");
-const bigImg = lightbox.querySelector("img");
+const bigImg = document.createElement("img");
+lightbox.appendChild(bigImg);
 
 document.querySelectorAll(".zoomable").forEach(function (img) {
     img.addEventListener("click", function () {
