@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StephWHOniejen</title>
-    <link rel="stylesheet" href="css/mystyle.css?version=1.5">
+    <link rel="stylesheet" href="css/mystyle.css?version=1.6">
 </head>
 
 <body id="home">
@@ -24,7 +24,7 @@
                     <a href="#goals">goals</a>
                     <a href="#gallery">gallery</a>
                     <a href="#links">websites</a>
-                    <a href="guestbook.html">guestbook</a>
+                    <a href="#guestbook">guestbook</a>
                 </nav>
 
                 <div class="toolbar">
@@ -33,12 +33,12 @@
                     </div>
                     <div class="url-bar">
                         <span aria-hidden="true">&#9729;</span>
-                        <span>tep.com</span>
+                        <span id="url-text">tep.com</span>
                     </div>
                 </div>
             </header>
 
-    <main class="layout">
+    <main class="layout" id="info-view">
 
         <section class="card" id="about">
             <img class="profile-pic zoomable" src="photo_6255882774917091874_y.jpg" alt="Me">
@@ -137,6 +137,16 @@
 
     </main>
 
+    <main class="layout single" id="guestbook-view" hidden>
+
+        <section class="card" id="guestbook">
+            <h2>Sign my Guestbook</h2>
+            <div id="guestbook-app"></div>
+            <noscript><p>Please enable JavaScript to sign the guestbook.</p></noscript>
+        </section>
+
+    </main>
+
         </div>
 
         <footer class="credit">
@@ -151,9 +161,10 @@
         <img src="" alt="">
     </div>
 
-    <script src="js/script.js?version=1.5"></script>
+    <script src="js/script.js?version=1.6"></script>
     <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
-    <script src="js/vue-gallery.js?version=1.0"></script>
+    <script src="js/gallery.js?version=1.0"></script>
+    <script src="js/guestbook.js?version=1.0"></script>
 
 </body>
 </html>
