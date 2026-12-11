@@ -1,3 +1,4 @@
+(function () {
 const { createApp, ref, computed, onMounted, onBeforeUnmount } = Vue;
 
 const PhotoGrid = {
@@ -95,7 +96,6 @@ const WebsiteCards = {
   components: { SiteCard },
   setup() {
     const icon = domain => "https://www.google.com/s2/favicons?domain=" + domain + "&sz=128";
-    const open = ref(false);
     const sites = [
       { name: "W3Schools", url: "https://www.w3schools.com", pic: icon("w3schools.com"),
         info: "Tutorials and examples for HTML, CSS, and JavaScript. I used it to learn tags, selectors, and layout properties." },
@@ -108,25 +108,36 @@ const WebsiteCards = {
       { name: "Vue.js", url: "https://vuejs.org", pic: icon("vuejs.org"),
         info: "The JavaScript framework behind my gallery and guestbook. I followed its official guide." }
     ];
-    return { open, sites };
+    const index = ref(-1);
+    const isOpen = computed(() => index.value >= 0);
+    const current = computed(() => sites[index.value]);
+    const open = () => { index.value = 0; };
+    const close = () => { index.value = -1; };
+    const next = () => { index.value = (index.value + 1) % sites.length; };
+    const prev = () => { index.value = (index.value - 1 + sites.length) % sites.length; };
+    return { sites, index, isOpen, current, open, close, next, prev };
   },
   template: `
     <div class="flash">
-      <h2 class="flash-h">
-        <button type="button" class="flash-head" :aria-expanded="open ? 'true' : 'false'"
-                aria-controls="site-list" @click="open = !open">
-          <span>Websites I Used</span>
-          <span class="hint">{{ open ? 'click to close' : 'click to open' }}</span>
-          <span class="chev" :class="{ open: open }" aria-hidden="true">&#9660;</span>
-        </button>
-      </h2>
-      <transition name="drop">
-        <div v-if="open" id="site-list" class="site-grid">
-          <site-card v-for="s in sites" :key="s.name" :site="s"></site-card>
+      <button v-if="!isOpen" type="button" class="flash-front" @click="open">
+        <span class="flash-title">Websites That Helped Me</span>
+        <span class="flash-hint">Click to open</span>
+      </button>
+      <div v-else class="flash-back" role="group" aria-label="Websites that helped me"
+           @keydown.left="prev" @keydown.right="next">
+        <button type="button" class="flash-close" @click="close" aria-label="Close and go back to the title">&times;</button>
+        <div class="flash-body">
+          <button type="button" class="arrow" @click="prev" aria-label="Previous website">&larr;</button>
+          <transition name="slide" mode="out-in">
+            <site-card :key="index" :site="current"></site-card>
+          </transition>
+          <button type="button" class="arrow" @click="next" aria-label="Next website">&rarr;</button>
         </div>
-      </transition>
+        <p class="flash-count" aria-live="polite">{{ index + 1 }} of {{ sites.length }}</p>
+      </div>
     </div>`
 };
 
 createApp(GalleryTabs).mount("#gallery-app");
 createApp(WebsiteCards).mount("#websites-app");
+})();
