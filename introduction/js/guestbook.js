@@ -1,3 +1,4 @@
+(function () {
 const { createApp, ref, computed, onMounted, onBeforeUnmount } = Vue;
 
 const GuestbookForm = {
@@ -111,3 +112,4 @@ const GuestbookForm = {
 };
 
 createApp(GuestbookForm).mount("#guestbook-app");
+})();
