@@ -114,10 +114,12 @@ a:active { color: var(--yellow); }
   place-items: center;
   width: 28px;
   height: 28px;
-  border: 2px solid var(--line);
+  border: 2px solid var(--purple-dark);
   border-radius: 50%;
-  color: var(--purple);
-  font-size: 0.85rem;
+  background: var(--purple);
+  color: var(--yellow);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 .url-bar {
   flex: 1;
@@ -153,7 +155,6 @@ a:active { color: var(--yellow); }
     "hobbies"
     "goals"
     "gallery"
-    "guestbook"
     "links";
 }
 
@@ -186,10 +187,10 @@ a:active { color: var(--yellow); }
 #about h2::after { background: var(--white); }
 #education  { grid-area: education; }
 #experience { grid-area: experience; }
-#hobbies    { grid-area: hobbies; background: #fff8dc; border-left-color: #f2b705; }
+#hobbies    { grid-area: hobbies; }
 #goals      { grid-area: goals; }
+#hobbies, #goals { background: #fff8dc; border-left-color: #f2b705; }
 #gallery    { grid-area: gallery; }
-#guestbook  { grid-area: guestbook; }
 #links      { grid-area: links; }
 
 .profile-pic {
@@ -316,7 +317,7 @@ tbody tr:hover { background: var(--lavender-deep); }
   height: 48px;
   border-radius: 50%;
   background: var(--purple);
-  color: var(--white);
+  color: var(--yellow);
   border: 3px solid var(--white);
   font-size: 1.4rem;
   text-decoration: none;
@@ -326,7 +327,7 @@ tbody tr:hover { background: var(--lavender-deep); }
   transition: opacity 0.25s ease;
 }
 .to-top.show { opacity: 1; pointer-events: auto; }
-.to-top:hover { background: var(--purple-dark); color: var(--white); }
+.to-top:hover { background: var(--purple-dark); color: var(--yellow); }
 
 @media (min-width: 800px) {
   .frame { padding: 3.5rem 2rem 1.25rem; }
@@ -340,7 +341,6 @@ tbody tr:hover { background: var(--lavender-deep); }
       "experience hobbies"
       "goals      goals"
       "gallery    gallery"
-      "guestbook  guestbook"
       "links      links";
   }
 }
@@ -353,7 +353,6 @@ tbody tr:hover { background: var(--lavender-deep); }
       "experience hobbies    hobbies"
       "goals      goals      goals"
       "gallery    gallery    gallery"
-      "guestbook  guestbook  guestbook"
       "links      links      links";
   }
 }
@@ -363,3 +362,55 @@ tbody tr:hover { background: var(--lavender-deep); }
   .card, .gallery-grid img, .to-top { transition: none; }
   .card:hover { transform: none; }
 }
+
+#hobbies { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+#hobbies h2::after { margin-left: auto; margin-right: auto; }
+
+.card .chips { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+.card .chips li { margin: 0; padding: 0.45rem 1rem; border-radius: 999px; background: var(--yellow); color: var(--purple-dark); font-weight: 700; box-shadow: 0 2px 0 #f2b705; }
+
+.layout.single { grid-template-columns: 1fr; grid-template-areas: none; }
+
+.card .flash-h { margin: 0; }
+.card .flash-h::after { content: none; }
+.flash-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--purple);
+  color: var(--white);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.flash-head:hover { background: var(--purple-dark); }
+.flash-head .hint { margin-left: auto; font-size: 0.85rem; font-weight: 400; color: var(--yellow); }
+.flash-head .chev { color: var(--yellow); font-size: 1rem; transition: transform 0.25s ease; }
+.flash-head .chev.open { transform: rotate(180deg); }
+
+.site-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.site { padding: 1.1rem; text-align: center; background: var(--lavender); border-radius: 14px; border-top: 4px solid var(--yellow); }
+.site h3 { color: var(--purple-dark); margin-bottom: 0.4rem; }
+.site p { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--muted); }
+.site .pic { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 0.7rem; overflow: hidden; border-radius: 16px; background: var(--white); box-shadow: var(--shadow); }
+.site .pic img { width: 48px; height: 48px; }
+.site .initial { font-size: 2rem; font-weight: 700; color: var(--purple); }
+.site .visit { display: inline-block; padding: 0.45rem 1.1rem; border-radius: 999px; background: var(--purple); color: var(--white); font-weight: 700; text-decoration: none; }
+.site .visit:visited { color: var(--white); }
+.site .visit:hover { background: var(--purple-dark); color: var(--yellow); }
+
+.drop-enter-active, .drop-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
+.drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-10px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-enter-active, .drop-leave-active, .flash-head .chev { transition: none; }
+}
+
+[hidden] { display: none !important; }
+.view-guestbook .to-top { display: none; }
