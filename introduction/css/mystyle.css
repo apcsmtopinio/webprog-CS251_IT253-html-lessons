@@ -152,7 +152,7 @@ a:active { color: var(--yellow); }
     "about"
     "education"
     "experience"
-    "hobbies"
+    "facts"
     "goals"
     "gallery"
     "links";
@@ -187,9 +187,9 @@ a:active { color: var(--yellow); }
 #about h2::after { background: var(--white); }
 #education  { grid-area: education; }
 #experience { grid-area: experience; }
-#hobbies    { grid-area: hobbies; }
+#facts    { grid-area: facts; }
 #goals      { grid-area: goals; }
-#hobbies { background: #fff8dc; border-left-color: #f2b705; }
+#facts { background: #fff8dc; border-left-color: #f2b705; }
 #gallery    { grid-area: gallery; }
 #links      { grid-area: links; }
 
@@ -338,7 +338,7 @@ tbody tr:hover { background: var(--lavender-deep); }
     grid-template-columns: repeat(2, 1fr);
     grid-template-areas:
       "about      education"
-      "experience hobbies"
+      "experience facts"
       "goals      goals"
       "gallery    gallery"
       "links      links";
@@ -350,7 +350,7 @@ tbody tr:hover { background: var(--lavender-deep); }
     grid-template-columns: repeat(6, 1fr);
     grid-template-areas:
       "about      about      education  education  education  education"
-      "experience experience experience hobbies    hobbies    hobbies"
+      "experience experience experience facts    facts    facts"
       "goals      goals      goals      goals      goals      goals"
       "gallery    gallery    gallery    gallery    gallery    gallery"
       "links      links      links      links      links      links";
@@ -363,8 +363,8 @@ tbody tr:hover { background: var(--lavender-deep); }
   .card:hover { transform: none; }
 }
 
-#hobbies { display: flex; flex-direction: column; text-align: center; }
-#hobbies h2 { text-align: left; }
+#facts { display: flex; flex-direction: column; text-align: center; }
+#facts h2 { text-align: left; }
 
 .card .chips { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
 .card .chips li { margin: 0; padding: 0.45rem 1rem; border-radius: 999px; background: var(--yellow); color: var(--purple-dark); font-weight: 700; box-shadow: 0 2px 0 #f2b705; }
