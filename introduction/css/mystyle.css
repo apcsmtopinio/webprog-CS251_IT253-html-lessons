@@ -468,3 +468,19 @@ tbody tr:hover { background: var(--lavender-deep); }
 
 [hidden] { display: none !important; }
 .view-guestbook .to-top { display: none; }
+
+.tabs button { white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .tabs {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-bottom: 0.5rem;
+  }
+  .tabs button {
+    flex: 1 1 auto;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.95rem;
+    border-radius: 10px;
+  }
+}
