@@ -189,7 +189,7 @@ a:active { color: var(--yellow); }
 #experience { grid-area: experience; }
 #hobbies    { grid-area: hobbies; }
 #goals      { grid-area: goals; }
-#hobbies, #goals { background: #fff8dc; border-left-color: #f2b705; }
+#hobbies { background: #fff8dc; border-left-color: #f2b705; }
 #gallery    { grid-area: gallery; }
 #links      { grid-area: links; }
 
@@ -456,6 +456,18 @@ tbody tr:hover { background: var(--lavender-deep); }
 @media (prefers-reduced-motion: reduce) {
   .slide-enter-active, .slide-leave-active, .flash-front { transition: none; }
 }
+
+#gallery { background: var(--yellow); color: var(--ink); }
+#gallery h2::after { background: var(--purple); }
+#gallery .tabs { border-bottom-color: #f2b705; }
+#gallery .tabs button { color: var(--purple-dark); }
+#gallery .tabs button:hover { background: rgba(255, 255, 255, 0.55); }
+#gallery .tabs button.active { background: var(--purple); color: var(--white); }
+#gallery .gallery-grid figcaption { color: var(--purple-dark); font-weight: 700; }
+
+#goals { background: var(--purple); color: var(--white); border-left-color: var(--white); }
+#goals h2 { color: var(--white); }
+#goals h2::after { background: var(--white); }
 
 [hidden] { display: none !important; }
 .view-guestbook .to-top { display: none; }
